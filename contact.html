@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact - Portfolio Hafsa Mohamed</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Portfolio</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="project.html">Projets</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h2>Me contacter</h2>
+
+      <form action="#" method="get" id="contact">
+        <label for="nom">Nom</label>
+        <input type="text" id="nom" name="nom" required />
+
+        <label for="prenom">Prénom</label>
+        <input type="text" id="prenom" name="prenom" required />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required />
+
+        <label for="telephone">Téléphone</label>
+        <input type="tel" id="telephone" name="telephone" />
+
+        <label for="annee">Année</label>
+        <input type="number" id="annee" name="annee" min="1900" max="2026" />
+
+        <label for="sujet">Sujet</label>
+        <select id="sujet" name="sujet">
+          <option value="">Choisir…</option>
+          <option value="stage">Proposition de stage</option>
+        </select>
+
+        <div>
+          <input type="checkbox" id="ok" name="ok" />
+          <label for="ok">J'accepte d'être recontacté</label>
+        </div>
+
+        <div>
+          <input type="radio" id="mail" name="canal" value="mail" />
+          <label for="mail">Par email</label>
+
+          <input type="radio" id="tel" name="canal" value="tel" />
+          <label for="tel">Par téléphone</label>
+        </div>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+
+        <button type="submit">Envoyer</button>
+      </form>
+    </main>
+
+    <footer>
+      <p>Portfolio - 2026</p>
+    </footer>
+  </body>
+</html>
