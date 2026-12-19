@@ -1,14 +1,25 @@
-{
+* {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
 :root {
-  --principale: #750707;
-  --foncee: #4d0404;
-  --texte: #16233a;
-  --fond: #f4f8fc;
+  --backgroundColor: #F6FAFD;
+  --textColor: #0A1931;
+  --principale: #1A3D63;
+  --foncee: #0A1931;
+  --accent: #4A7FA7;
+  --bordure: #B3CFE5;
+  --surface: #FFFFFF;
+  --bs-primary-base: #1A3D63;
+}
+
+.sombre {
+  --backgroundColor: #0A1931;
+  --textColor: #F6FAFD;
+  --surface: #1A3D63;
+  --bordure: #4A7FA7;
 }
 
 img {
@@ -20,17 +31,18 @@ body {
   font-family: Arial, Helvetica, sans-serif;
   font-size: 18px;
   line-height: 1.5;
-  color: var(--texte);
-  background-color: var(--fond);
+  background-color: var(--backgroundColor);
+  color: var(--textColor);
 }
 
 header {
-  background-color: var(--principale);
-  color: #ffffff;             
+  background-color: var(--foncee);
+  color: #F6FAFD;
   padding: 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
 }
 
 nav ul {
@@ -40,11 +52,12 @@ nav ul {
 }
 
 nav a {
-  color: #ffffff;
+  color: #B3CFE5;
   text-decoration: none;
 }
 
 nav a:hover {
+  color: #F6FAFD;
   text-decoration: underline;
 }
 
@@ -78,6 +91,7 @@ ol {
 .presentation img {
   width: 160px;
   border-radius: 8px;
+  border: 2px solid var(--bordure);
 }
 
 .presentation p {
@@ -88,16 +102,24 @@ ol {
 table {
   border-collapse: collapse;
   width: 100%;
+  background-color: var(--surface);
 }
 
-th,
+th {
+  background-color: var(--principale);
+  color: #F6FAFD;
+  padding: 10px;
+  text-align: center;
+  border: 1px solid var(--bordure);
+}
+
 td {
   padding: 10px;
   text-align: center;
-  border: 1px solid #c1c1c1;
+  border: 1px solid var(--bordure);
 }
 
-/* Grille de projets */
+/* Grille de projets : les 3 cartes ont la même couleur que le projet 1 */
 .projets {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -105,31 +127,49 @@ td {
   margin: 20px 0;
 }
 
-.projet {
-  border: 2px solid #c1c1c1;
+.projet,
+.projet.vedette {
+  border: 2px solid var(--bordure);
   border-radius: 10px;
   padding: 20px;
-  background-color: #ffffff;
+  background-color: #B3CFE5;
+  color: #0A1931;
   display: flex;
   flex-direction: column;
 }
 
-.projet h3 {
-  color: rgb(164, 5, 95);
+.projet h3,
+.projet.vedette h3 {
+  color: #0A1931;
   margin-top: 0;
 }
 
-.projet p {
+.projet p,
+.projet.vedette p {
   margin-bottom: 16px;
 }
 
-.projet a {
+.projet a,
+.projet.vedette a {
   margin-top: auto;
+  color: #0A1931;
+}
+
+.sombre .projet,
+.sombre .projet.vedette {
+  background-color: #4A7FA7;
+  color: #F6FAFD;
+}
+
+.sombre .projet h3,
+.sombre .projet.vedette h3,
+.sombre .projet a,
+.sombre .projet.vedette a {
+  color: #F6FAFD;
 }
 
 .projet.vedette {
   grid-column: span 2;
-  background-color: #fff5f8;
 }
 
 /* Formulaire */
@@ -137,10 +177,10 @@ form {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  background-color: #ffffff;
+  background-color: var(--surface);
   padding: 24px;
   border-radius: 10px;
-  border: 1px solid #c1c1c1;
+  border: 1px solid var(--bordure);
 }
 
 input[type="text"],
@@ -150,8 +190,10 @@ input[type="number"],
 select,
 textarea {
   padding: 8px;
-  border: 1px solid #c1c1c1;
+  border: 1px solid var(--bordure);
   border-radius: 6px;
+  background-color: #F6FAFD;
+  color: #0A1931;
   font-family: inherit;
   font-size: 16px;
 }
@@ -161,7 +203,7 @@ button,
 .btn {
   display: inline-block;
   background-color: var(--principale);
-  color: #ffffff;
+  color: #F6FAFD;
   padding: 10px 24px;
   border-radius: 7px;
   border: none;
@@ -176,13 +218,26 @@ form button {
 
 button:hover,
 .btn:hover {
-  background-color: var(--foncee);
+  background-color: var(--accent);
+}
+
+.btn-sombre {
+  background-color: #B3CFE5;
+  color: #0A1931;
+  padding: 8px 14px;
+  font-size: 14px;
+}
+
+.btn-sombre:hover {
+  background-color: #F6FAFD;
+  color: #0A1931;
 }
 
 footer {
   text-align: center;
   padding: 20px;
   margin-top: 24px;
+  color: var(--accent);
 }
 
 /* Responsive (mobile et tablette) */
@@ -205,3 +260,4 @@ footer {
   .projet.vedette {
     grid-column: auto;
   }
+}
