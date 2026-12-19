@@ -80,7 +80,6 @@ ol {
   padding-left: 24px;
 }
 
-/* Accueil : photo à gauche, texte à droite */
 .presentation {
   display: flex;
   align-items: center;
@@ -98,7 +97,6 @@ ol {
   flex: 1;
 }
 
-/* Tableau */
 table {
   border-collapse: collapse;
   width: 100%;
@@ -119,7 +117,7 @@ td {
   border: 1px solid var(--bordure);
 }
 
-/* Grille de projets : les 3 cartes ont la même couleur que le projet 1 */
+
 .projets {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -172,7 +170,6 @@ td {
   grid-column: span 2;
 }
 
-/* Formulaire */
 form {
   display: flex;
   flex-direction: column;
@@ -198,7 +195,6 @@ textarea {
   font-size: 16px;
 }
 
-/* Boutons */
 button,
 .btn {
   display: inline-block;
@@ -240,7 +236,6 @@ footer {
   color: var(--accent);
 }
 
-/* Responsive (mobile et tablette) */
 @media (max-width: 768px) {
   header {
     flex-direction: column;
